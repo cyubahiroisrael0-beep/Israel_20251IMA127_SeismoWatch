@@ -1,0 +1,124 @@
+Trace file C:\ORACLEONE\diag\rdbms\orcl\orcl\trace\orcl_ora_5104_SEISMO_RANGE.trc
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+Build label:    RDBMS_19.3.0.0.0DBRU_WINDOWS.X64_190528
+Windows NT Version V6.2  
+ORACLE_HOME = C:\OracleOne\WINDOWS.X64_193000_db_home
+Node name           : LAPTOP-QMHVM0ND
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:735M/8080M, Ph+PgF:3368M/22047M 
+Instance name: orcl
+Redo thread mounted by this instance: 1
+Oracle process number: 55
+Windows thread id: 5104, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-08T20:44:13.593149+02:00 (B_20251IMA127_ISRAEL_SEISMO_DB(5))
+*** SESSION ID:(409.58804) 2026-12-08T20:44:13.593149+02:00
+*** CLIENT ID:() 2026-12-08T20:44:13.593149+02:00
+*** SERVICE NAME:(b_20251ima127_israel_seismo_db) 2026-12-08T20:44:13.593149+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-08T20:44:13.593149+02:00
+*** ACTION NAME:() 2026-12-08T20:44:13.593149+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-08T20:44:13.593149+02:00
+*** CONTAINER ID:(5) 2026-12-08T20:44:13.593149+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\ORACLEONE\diag\rdbms\orcl\orcl\trace\orcl_ora_5104.trc ***
+
+=====================
+PARSING IN CURSOR #1970232358424 len=52 dep=0 uid=106 oct=47 lid=106 tim=553926587218 hv=1029988163 ad='7ffcf63f8010' sqlid='9babjv8yq8ru3'
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+END OF STMT
+PARSE #1970232358424:c=92,e=92,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=553926586789
+EXEC #1970232358424:c=234,e=235,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=553926595335
+CLOSE #1970232312312:c=7,e=7,dep=0,type=1,tim=553926596088
+CLOSE #1970232358424:c=13,e=13,dep=0,type=3,tim=553926596157
+=====================
+PARSING IN CURSOR #1970232337656 len=42 dep=1 uid=0 oct=3 lid=0 tim=553926613049 hv=844002283 ad='7ffceb24acb0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #1970232337656:c=2948,e=2948,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=553926613048
+EXEC #1970232337656:c=4540,e=4539,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=1884964958,tim=553926617778
+FETCH #1970232337656:c=77,e=78,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=553926617955
+STAT #1970232337656 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=72 us cost=1 size=15 card=1)'
+CLOSE #1970232337656:c=72,e=72,dep=1,type=0,tim=553926618059
+=====================
+PARSING IN CURSOR #1970232337656 len=42 dep=1 uid=0 oct=3 lid=0 tim=553926618151 hv=844002283 ad='7ffceb24acb0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #1970232337656:c=26,e=26,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=553926618151
+EXEC #1970232337656:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=553926618239
+FETCH #1970232337656:c=16,e=17,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=553926618280
+STAT #1970232337656 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=12 us cost=1 size=15 card=1)'
+CLOSE #1970232337656:c=55,e=54,dep=1,type=0,tim=553926618354
+=====================
+PARSING IN CURSOR #1970232337496 len=137 dep=1 uid=0 oct=3 lid=0 tim=553926630394 hv=2423459000 ad='7ffcf80d2a00' sqlid='23s96rf87635s'
+select count(*) from sys.col_group_usage$  where obj# = :1 and cols = :2 and trunc(sysdate) = trunc(timestamp) and bitand(flags, :3) = :3
+END OF STMT
+PARSE #1970232337496:c=0,e=8722,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=553926630393
+EXEC #1970232337496:c=0,e=4923,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=1347681019,tim=553926635506
+FETCH #1970232337496:c=0,e=1116,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1347681019,tim=553926636691
+STAT #1970232337496 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=2 pr=0 pw=0 str=1 time=1123 us)'
+STAT #1970232337496 id=2 cnt=0 pid=1 pos=1 obj=671 op='TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 str=1 time=1110 us cost=1 size=21 card=1)'
+STAT #1970232337496 id=3 cnt=1 pid=2 pos=1 obj=672 op='INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=564 us cost=0 size=0 card=1)'
+CLOSE #1970232337496:c=0,e=2,dep=1,type=3,tim=553926636994
+=====================
+PARSING IN CURSOR #1970232332352 len=291 dep=1 uid=0 oct=189 lid=0 tim=553926643231 hv=4200462351 ad='7ffcf80bdca8' sqlid='0mqcv3mx5vy0g'
+merge into sys.col_group_usage$ d using (select :1 obj#, :2 cols from dual) s on (d.obj# = s.obj# and d.cols = s.cols) when matched then update set d.timestamp = :3, d.flags = d.flags + :4 - bitand(d.flags, :4) when not matched then insert (obj#, cols, timestamp, flags) values (:1,:2,:3,:4)
+END OF STMT
+PARSE #1970232332352:c=7375,e=6001,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=553926643231
+EXEC #1970232332352:c=3148,e=3147,p=0,cr=2,cu=2,mis=1,r=1,dep=1,og=4,plh=2584145072,tim=553926646578
+STAT #1970232332352 id=1 cnt=0 pid=0 pos=1 obj=0 op='MERGE  COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 str=1 time=704 us)'
+STAT #1970232332352 id=2 cnt=1 pid=1 pos=1 obj=0 op='VIEW  (cr=2 pr=0 pw=0 str=1 time=22 us)'
+STAT #1970232332352 id=3 cnt=1 pid=2 pos=1 obj=0 op='NESTED LOOPS OUTER (cr=2 pr=0 pw=0 str=1 time=21 us cost=3 size=21 card=1)'
+STAT #1970232332352 id=4 cnt=1 pid=3 pos=1 obj=0 op='FAST DUAL  (cr=0 pr=0 pw=0 str=1 time=1 us cost=2 size=0 card=1)'
+STAT #1970232332352 id=5 cnt=1 pid=3 pos=2 obj=671 op='TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 str=1 time=16 us cost=1 size=21 card=1)'
+STAT #1970232332352 id=6 cnt=1 pid=5 pos=1 obj=672 op='INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=9 us cost=0 size=0 card=1)'
+CLOSE #1970232332352:c=2,e=2,dep=1,type=3,tim=553926647019
+=====================
+PARSING IN CURSOR #1970232338952 len=456 dep=0 uid=106 oct=3 lid=106 tim=553926648970 hv=3839421133 ad='7ffd14b11bf0' sqlid='1fcbjt3kdjuqd'
+SELECT a.alert_id,
+       e.usgs_event_id,
+       e.event_time,
+       e.magnitude,
+       l.level_name,
+       z.zone_name,
+       a.distance_km
+FROM alert a
+JOIN seismic_event e ON e.event_id = a.event_id
+JOIN alert_level l ON l.level_id = a.level_id
+JOIN zone z ON z.zone_id = e.zone_id
+WHERE e.event_time >= TIMESTAMP '2008-01-01 00:00:00'
+  AND e.event_time <  TIMESTAMP '2009-01-01 00:00:00'
+  AND e.magnitude >= 4.0
+ORDER BY e.event_time, a.alert_id
+END OF STMT
+PARSE #1970232338952:c=35896,e=52777,p=0,cr=8,cu=3,mis=1,r=0,dep=0,og=1,plh=2646684847,tim=553926648970
+EXEC #1970232338952:c=87,e=87,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=2646684847,tim=553926649157
+FETCH #1970232338952:c=2455,e=2454,p=0,cr=68,cu=0,mis=0,r=1,dep=0,og=1,plh=2646684847,tim=553926651670
+FETCH #1970232338952:c=0,e=50,p=0,cr=0,cu=0,mis=0,r=15,dep=0,og=1,plh=2646684847,tim=553926653675
+FETCH #1970232338952:c=0,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=2646684847,tim=553926654652
+STAT #1970232338952 id=1 cnt=16 pid=0 pos=1 obj=0 op='SORT ORDER BY (cr=68 pr=0 pw=0 str=1 time=2451 us cost=1 size=186 card=1)'
+STAT #1970232338952 id=2 cnt=16 pid=1 pos=1 obj=0 op='NESTED LOOPS  (cr=68 pr=0 pw=0 str=1 time=1986 us cost=0 size=186 card=1)'
+STAT #1970232338952 id=3 cnt=16 pid=2 pos=1 obj=0 op='NESTED LOOPS  (cr=52 pr=0 pw=0 str=1 time=1889 us cost=0 size=186 card=1)'
+STAT #1970232338952 id=4 cnt=16 pid=3 pos=1 obj=0 op='NESTED LOOPS  (cr=48 pr=0 pw=0 str=1 time=1765 us cost=0 size=141 card=1)'
+STAT #1970232338952 id=5 cnt=16 pid=4 pos=1 obj=0 op='NESTED LOOPS  (cr=28 pr=0 pw=0 str=1 time=1507 us cost=0 size=121 card=1)'
+STAT #1970232338952 id=6 cnt=25 pid=5 pos=1 obj=72906 op='TABLE ACCESS BY INDEX ROWID BATCHED SEISMIC_EVENT (cr=15 pr=0 pw=0 str=1 time=8026 us cost=0 size=69 card=1)'
+STAT #1970232338952 id=7 cnt=25 pid=6 pos=1 obj=72928 op='INDEX RANGE SCAN IDX_SEISMIC_EVENT_TIME_MAG (cr=3 pr=0 pw=0 str=1 time=352 us cost=0 size=0 card=1)'
+STAT #1970232338952 id=8 cnt=16 pid=5 pos=2 obj=72909 op='TABLE ACCESS BY INDEX ROWID BATCHED ALERT (cr=13 pr=0 pw=0 str=25 time=877 us cost=0 size=52 card=1)'
+STAT #1970232338952 id=9 cnt=16 pid=8 pos=1 obj=72934 op='INDEX RANGE SCAN IDX_ALERT_EVENT_ID (cr=3 pr=0 pw=0 str=25 time=135 us cost=0 size=0 card=1)'
+STAT #1970232338952 id=10 cnt=16 pid=4 pos=2 obj=72894 op='TABLE ACCESS BY INDEX ROWID ALERT_LEVEL (cr=20 pr=0 pw=0 str=16 time=225 us cost=0 size=20 card=1)'
+STAT #1970232338952 id=11 cnt=16 pid=10 pos=1 obj=72896 op='INDEX UNIQUE SCAN PK_ALERT_LEVEL (cr=4 pr=0 pw=0 str=16 time=120 us cost=0 size=0 card=1)'
+STAT #1970232338952 id=12 cnt=16 pid=3 pos=2 obj=72893 op='INDEX UNIQUE SCAN PK_ZONE (cr=4 pr=0 pw=0 str=16 time=102 us cost=0 size=0 card=1)'
+STAT #1970232338952 id=13 cnt=16 pid=2 pos=2 obj=72891 op='TABLE ACCESS BY INDEX ROWID ZONE (cr=16 pr=0 pw=0 str=16 time=65 us cost=0 size=45 card=1)'
+PARSE #1970232358424:c=47,e=47,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=553926656990
+EXEC #1970232358424:c=356,e=356,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=553926657442
+CLOSE #1970232338952:c=8,e=8,dep=0,type=0,tim=553926657976
+CLOSE #1970232358424:c=51,e=51,dep=0,type=3,tim=553926658088
+=====================
+PARSING IN CURSOR #1970232338952 len=35 dep=0 uid=106 oct=42 lid=106 tim=553926658535 hv=4067503723 ad='0' sqlid='0pgs023t72bmb'
+ALTER SESSION SET SQL_TRACE = FALSE
+END OF STMT
+PARSE #1970232338952:c=392,e=392,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=553926658535
+EXEC #1970232338952:c=136,e=136,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=553926658798

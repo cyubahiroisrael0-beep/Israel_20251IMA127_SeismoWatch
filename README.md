@@ -8,7 +8,7 @@
 | **Student ID** | 20251IMA127 |
 | **Course** | INSY 8311, Database Development with PL/SQL |
 | **Instructor** | Eric Maniraguha |
-| **GitHub** | https://github.com/cyubahiroisrael0-beep/israel_20251IMA127_seismoWatch |
+| **GitHub** | https://github.com/cyubahiroisrael0-beep/Israel_20251IMA127_SeismoWatch |
 
 ## Problem statement
 
@@ -18,14 +18,14 @@ Earthquake information for the region reaches the public mainly through global c
 
 ## Objectives
 
-**Main objective:** build an Oracle PL/SQL database that registers earthquake events for the Kivu region, classifies each into an alert level using rules stored in the database, and tracks the response from open to closed.
+**Main objective:** build an Oracle PL/SQL database that registers earthquake events for the Kivu region, classifies eligible events into alert levels using rules stored in the database, and tracks response from open to closed.
 
 **Specific objectives:**
 1. Design a normalized (3NF) schema for events, zones, alert rules, alerts, responders, response actions and audit records.
-2. Load real earthquake records from the USGS catalogue for a 300 km study area around Lake Kivu.
+2. Load real earthquake records from the USGS catalogue; the current dataset query is an 800 km-radius regional sample, not a strict 300 km Lake Kivu subset.
 3. Classify each event automatically with a PL/SQL function and reject impossible readings with triggers.
-4. Track every alert through OPEN, ACKNOWLEDGED, IN_PROGRESS and CLOSED, and escalate alerts that wait too long.
-5. Audit every data change and automate ingestion and escalation with scheduled jobs.
+4. Track every alert through OPEN, ACKNOWLEDGED, IN_PROGRESS and CLOSED, and provide a routine to escalate alerts that wait too long.
+5. Provide an auditable response workflow, hourly ingestion processing, and daily escalation of unanswered alerts.
 
 ## Data source
 
@@ -36,44 +36,99 @@ The query and download notes are in [`data/README.md`](data/README.md). USGS-aut
 ## Innovation
 
 **Option:** Smart automation.
-**Tools:** Oracle `DBMS_SCHEDULER`, a PL/SQL ingestion package, and a small Python loader (python-oracledb) that fetches the USGS CSV into a staging table.
+**Tools:** Oracle `DBMS_SCHEDULER`, a PL/SQL processing package, an on-demand Python `oracledb` loader, and a read-only Streamlit monitoring dashboard.
 
-- An hourly job processes newly staged events: it validates them, registers them and raises alerts.
-- A daily job escalates alerts that have had no response action for 24 hours.
-- A replay procedure re-inserts historical events so the automation can be demonstrated live.
+- The Python loader stages records on demand; an hourly Oracle job validates and registers waiting events and raises alerts based on stored rules.
+- A daily Oracle job escalates unanswered active alerts older than 24 hours. Historical events can be replayed into staging for a live demonstration.
+- See the [Phase VII report](docs/phase7_report.md) and [business process](docs/business_process/business_process.md) for implementation details, execution steps, and verification results.
 
-All business rules stay in PL/SQL. The loader only moves data into the staging table.
+All business rules stay in PL/SQL. The loader only moves data into the staging table. The dashboard is read-only and shows event/alert KPIs, monthly trends, alert levels, zones, and filterable alert records. See [`innovation/README.md`](innovation/README.md) to start it.
 
-## Planned tables
+## Tables
 
 `SEISMIC_EVENT`, `EVENT_STAGING`, `ZONE`, `MONITORED_PLACE`, `ALERT_LEVEL`, `ALERT_RULE`, `ALERT`, `RESPONDER`, `RESPONSE_ACTION`, `AUDIT_LOG`
 
-## Planned PL/SQL features
+## Implemented PL/SQL features
 
 | Feature | Where it is used |
 |---|---|
 | Procedure `register_event` | Validates a staged event and inserts it, rejecting duplicates |
 | Function `classify_alert` | Returns Green, Yellow, Orange or Red from magnitude, depth and distance to a monitored place |
-| Procedures `open_response`, `close_response` | Move an alert through its status steps |
-| Procedure `simulate_event` | Replays a historical event for demonstration |
-| Cursor | Loops over open alerts older than 24 hours so the daily job can escalate them |
-| Trigger (validation) | Rejects magnitude, depth, latitude or longitude values that are impossible |
-| Trigger (status guard) | Blocks closing an alert that has no response action |
-| Trigger (audit) | Writes every insert, update and delete to `AUDIT_LOG` |
-| Restriction rule | Allows changes to `ALERT_RULE` only on working days |
-| Package `seismo_pkg` | Groups the procedures, function and custom exceptions |
+| Procedures `record_response`, `close_alert` | Record responder action; closure requires a response action |
+| Procedure `simulate_event` | Copies a historical event into staging under a synthetic replay ID for demonstration |
+| Cursor | Processes staged rows with row-level rejection; escalation selects unanswered alerts older than the supplied threshold |
+| Constraints | Reject invalid magnitude, depth, latitude and longitude values |
+| Security triggers | Restrict manual event, alert and response-action writes to weekends; record allowed/denied attempts in `SECURITY_ACTION_LOG` |
+| Restriction exception | Trusted Scheduler package can process jobs on weekdays; its writes remain logged |
+| Scheduler jobs | Hourly waiting-row ingestion and daily 24-hour escalation |
+| Package `seismo_pkg` | Groups registration, processing, replay, response routines, functions and exceptions |
 | Exceptions | Custom errors for invalid magnitude, duplicate event and invalid status change |
 
 The alert levels are project rules used to demonstrate database logic. They are not an official earthquake warning service.
 
+## PDB and identity
+
+- PDB: `b_20251ima127_israel_seismo_db`
+- Admin: `israel_admin`
+- Group: B
+
+## How to run
+
+1. Run `database/setup/01_create_pdb.sql` as SYSDBA in `CDB$ROOT`.
+2. Run `database/setup/02_create_user.sql` as SYSDBA.
+3. Run `database/setup/03_tablespaces.sql` inside the PDB.
+4. Run `database/setup/04_archive_log.sql` in `CDB$ROOT` only on a local Oracle installation.
+5. Run `database/setup/05_verify.sql` as the PDB admin and capture the output.
+6. Run `database/ddl/01_create_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, and `04_views.sql`.
+7. Run `database/ddl/05_phase7_staging_migration.sql` (safe for new or existing schemas).
+8. For the SQL*Plus load used in the verified run, execute `database/dml/05_staging_insert.sql`; then run `database/dml/06_clean.sql` and `database/dml/07_load_tables.sql`. `database/dml/05_staging_load.sql` is the alternative Oracle external-table route and requires copying the CSV to the database server and setting the directory path for that OS.
+9. Run `database/tests/08_constraint_tests.sql`, `09_cascade_tests.sql`, and `10_validation.sql`.
+10. Run `plsql/packages/01_seismo_pkg.sql`.
+11. Run `plsql/functions/01_classify_alert.sql` and `plsql/procedures/01_seismo_procedures.sql` to install standalone phase entry points. They delegate to `SEISMO_PKG`; the package remains the source of business logic.
+12. Run `plsql/triggers/01_security_rule.sql` and `plsql/analytics/01_window_analyses.sql`, then `queries/audit_security_queries.sql`.
+13. Run `plsql/automation/01_phase7_automation.sql` to enable the hourly and daily jobs. Check them with `02_verify_phase7.sql`; run `03_phase7_demo.sql` for a historical replay.
+
+## Submission and presentation
+
+- [Final presentation (PowerPoint)](docs/presentation/b_20251IMA127_Israel_SeismoWatch_presentation.pptx)
+- [Final presentation (PDF)](docs/presentation/b_20251IMA127_Israel_SeismoWatch_presentation.pdf)
+- [Presentation generator](create_presentation.ps1)
+- [Business process and implementation status](docs/business_process/business_process.md)
+- [Business process diagram](docs/business_process/business_process.png)
+- [ERD with relationship arrows](docs/design/erd.png)
+- [Data dictionary and FK optionality](docs/design/data_dictionary.md)
+- [Phase VII smart automation report](docs/phase7_report.md)
+- [Phase VII Scheduler installation](plsql/automation/01_phase7_automation.sql)
+- [Live innovation dashboard evidence](screenshots/innovation_dashboard.png)
+
+The 14-slide deck summarizes the implemented database and dashboard, Phase VII
+automation, live replay and escalation results, trace evidence, and known
+limitations. Use the PDF for upload and the PowerPoint for the oral presentation.
+
 ## Repository structure
 
 ```
-docs/research/research_log.md
-docs/proposal/SeismoWatch_Kivu_Phase0_Proposal.docx
-docs/presentation/SeismoWatch_Kivu_Phase0_Presentation.pptx
-data/
+b_20251ima127_israel_seismo_watch/
+├── README.md
+├── data/raw/query.csv, data/dataset_card.md
+├── docs/research, docs/proposal, docs/design, docs/business_process, docs/pipeline, docs/presentation
+├── database/setup, database/ddl, database/dml, database/tests
+├── plsql/functions, plsql/procedures, plsql/packages, plsql/analytics, plsql/triggers
+├── innovation/app.py, innovation/loader.py, innovation/README.md
+├── queries/ and tests/
+└── trace/ and screenshots/
 ```
+
+`database/ddl` and `database/dml` are the canonical SQL folders. Do not use
+separate root-level `DDL` or `DML` copies.
+
+## Data pipeline and challenges
+
+USGS CSV -> on-demand Python staging loader -> hourly Scheduler validation and registration -> nearest-place/rule matching -> alerts -> daily unanswered-alert escalation -> read-only Streamlit dashboard. Security attempt triggers retain their own records in `SECURITY_ACTION_LOG`; the separate `AUDIT_LOG` table is not populated by submitted code. Diagram: [docs/business_process/business_process.png](docs/business_process/business_process.png).
+
+**Challenges:** missing USGS measurement fields, text-to-number/date conversion, duplicate prevention, multi-table referential loads, autonomous trigger auditing and keeping final scripts runnable in Oracle. **Solutions:** count and document quality, validate staging conversions, load parent tables first, use autonomous audit transactions and bind variables, and place transaction control outside subprograms.
+
+**Future work:** role-based responder accounts, public incident map, push alerts, confidence intervals and forecasting, production credential management, and monitoring of the next daily recurrence.
 
 ## References
 

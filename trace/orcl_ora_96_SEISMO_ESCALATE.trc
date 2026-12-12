@@ -1,0 +1,193 @@
+Trace file C:\ORACLEONE\diag\rdbms\orcl\orcl\trace\orcl_ora_96_SEISMO_ESCALATE.trc
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+Build label:    RDBMS_19.3.0.0.0DBRU_WINDOWS.X64_190528
+Windows NT Version V6.2  
+ORACLE_HOME = C:\OracleOne\WINDOWS.X64_193000_db_home
+Node name           : LAPTOP-QMHVM0ND
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:740M/8080M, Ph+PgF:3327M/22047M 
+Instance name: orcl
+Redo thread mounted by this instance: 1
+Oracle process number: 55
+Windows thread id: 96, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-08T20:44:20.039651+02:00 (B_20251IMA127_ISRAEL_SEISMO_DB(5))
+*** SESSION ID:(409.28986) 2026-12-08T20:44:20.039651+02:00
+*** CLIENT ID:() 2026-12-08T20:44:20.039651+02:00
+*** SERVICE NAME:(b_20251ima127_israel_seismo_db) 2026-12-08T20:44:20.039651+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-08T20:44:20.039651+02:00
+*** ACTION NAME:() 2026-12-08T20:44:20.039651+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-08T20:44:20.040642+02:00
+*** CONTAINER ID:(5) 2026-12-08T20:44:20.040642+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\ORACLEONE\diag\rdbms\orcl\orcl\trace\orcl_ora_96.trc ***
+
+=====================
+PARSING IN CURSOR #1970232358424 len=52 dep=0 uid=106 oct=47 lid=106 tim=553933036708 hv=1029988163 ad='7ffcf63f8010' sqlid='9babjv8yq8ru3'
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+END OF STMT
+PARSE #1970232358424:c=49,e=49,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=553933036707
+EXEC #1970232358424:c=0,e=259,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=553933042992
+CLOSE #1970232312312:c=0,e=10,dep=0,type=1,tim=553933043737
+CLOSE #1970232358424:c=0,e=19,dep=0,type=3,tim=553933043820
+=====================
+PARSING IN CURSOR #1970232338952 len=250 dep=0 uid=106 oct=47 lid=106 tim=553933080589 hv=2218091245 ad='7ffd148e6038' sqlid='3msuf0k23asrd'
+DECLARE
+  v_updated NUMBER;
+BEGIN
+  seismo_pkg.escalate_old_alerts(24, v_updated);
+  DBMS_OUTPUT.PUT_LINE('Alerts escalated: ' || v_updated);
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('Escalation was blocked or failed: ' || SQLERRM);
+END;
+END OF STMT
+PARSE #1970232338952:c=26084,e=36715,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=553933080588
+=====================
+PARSING IN CURSOR #1970232678952 len=153 dep=1 uid=106 oct=3 lid=106 tim=553933084714 hv=1735902037 ad='7ffd10f09308' sqlid='5u2zymxmrghup'
+SELECT ALERT_ID FROM ALERT WHERE STATUS IN ('OPEN','ACKNOWLEDGED','IN_PROGRESS') AND CREATED_AT <= SYSTIMESTAMP - NUMTODSINTERVAL(:B1 ,'HOUR') FOR UPDATE
+END OF STMT
+PARSE #1970232678952:c=501,e=501,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=553933084714
+=====================
+PARSING IN CURSOR #1970232676608 len=42 dep=2 uid=0 oct=3 lid=0 tim=553933085398 hv=844002283 ad='7ffceb24acb0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #1970232676608:c=51,e=50,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933085396
+EXEC #1970232676608:c=30,e=30,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933085605
+FETCH #1970232676608:c=21,e=20,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933085647
+STAT #1970232676608 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=15 us cost=1 size=15 card=1)'
+CLOSE #1970232676608:c=375,e=375,dep=2,type=1,tim=553933086044
+PARSE #1970232676608:c=106,e=107,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933086328
+EXEC #1970232676608:c=45,e=45,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933086686
+FETCH #1970232676608:c=23,e=24,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933086743
+CLOSE #1970232676608:c=14,e=13,dep=2,type=3,tim=553933086787
+PARSE #1970232676608:c=13,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933086948
+EXEC #1970232676608:c=15,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933087011
+FETCH #1970232676608:c=12,e=13,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933087054
+CLOSE #1970232676608:c=9,e=10,dep=2,type=3,tim=553933087170
+=====================
+PARSING IN CURSOR #1970232671032 len=124 dep=2 uid=0 oct=3 lid=0 tim=553933098931 hv=4179850718 ad='7ffcf8099f30' sqlid='10gywwmwk6xfy'
+select /* QOSD */ /*+ index(eh)*/ objn, sub_id, fixed_cost, text, col_list, flags, ctime from exp_head$ eh where exp_id = :1
+END OF STMT
+PARSE #1970232671032:c=6447,e=9197,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=553933098931
+EXEC #1970232671032:c=4027,e=4026,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=1426583507,tim=553933103089
+FETCH #1970232671032:c=1488,e=1482,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=1426583507,tim=553933104800
+STAT #1970232671032 id=1 cnt=0 pid=0 pos=1 obj=720 op='TABLE ACCESS BY INDEX ROWID EXP_HEAD$ (cr=1 pr=0 pw=0 str=1 time=1471 us cost=1 size=62 card=1)'
+STAT #1970232671032 id=2 cnt=0 pid=1 pos=1 obj=721 op='INDEX UNIQUE SCAN I_EXP_HEAD$ (cr=1 pr=0 pw=0 str=1 time=1464 us cost=0 size=0 card=1)'
+CLOSE #1970232671032:c=1,e=2,dep=2,type=3,tim=553933105372
+=====================
+PARSING IN CURSOR #1970232663496 len=137 dep=2 uid=0 oct=2 lid=0 tim=553933111553 hv=309576400 ad='7ffcf6a08378' sqlid='dbvj6jc977hqh'
+insert /* QOSD */ into exp_head$ (exp_id, objn, sub_id, fixed_cost, text, col_list, flags, ctime) values (:1, :2, :3, :4, :5, :6, :7, :8)
+END OF STMT
+PARSE #1970232663496:c=2,e=5134,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=553933111552
+EXEC #1970232663496:c=0,e=2617,p=0,cr=1,cu=6,mis=1,r=1,dep=2,og=4,plh=0,tim=553933114283
+STAT #1970232663496 id=1 cnt=0 pid=0 pos=1 obj=0 op='LOAD TABLE CONVENTIONAL  EXP_HEAD$ (cr=1 pr=0 pw=0 str=1 time=2226 us)'
+CLOSE #1970232663496:c=0,e=2,dep=2,type=3,tim=553933114425
+EXEC #1970232678952:c=26972,e=46015,p=0,cr=176,cu=359,mis=1,r=0,dep=1,og=1,plh=3375876809,tim=553933130846
+FETCH #1970232678952:c=89,e=89,p=0,cr=0,cu=0,mis=0,r=344,dep=1,og=1,plh=3375876809,tim=553933131105
+STAT #1970232678952 id=1 cnt=344 pid=0 pos=1 obj=0 op='FOR UPDATE  (cr=168 pr=0 pw=0 str=1 time=15234 us)'
+STAT #1970232678952 id=2 cnt=688 pid=1 pos=1 obj=0 op='BUFFER SORT (cr=168 pr=0 pw=0 str=2 time=2488 us)'
+STAT #1970232678952 id=3 cnt=344 pid=2 pos=1 obj=0 op='INLIST ITERATOR  (cr=168 pr=0 pw=0 str=1 time=2497 us)'
+STAT #1970232678952 id=4 cnt=344 pid=3 pos=1 obj=72909 op='TABLE ACCESS BY INDEX ROWID BATCHED ALERT (cr=168 pr=0 pw=0 str=3 time=2265 us cost=0 size=35 card=1)'
+STAT #1970232678952 id=5 cnt=344 pid=4 pos=1 obj=72930 op='INDEX RANGE SCAN IDX_ALERT_STATUS_CREATED (cr=6 pr=0 pw=0 str=3 time=2029 us cost=0 size=0 card=1)'
+CLOSE #1970232678952:c=2,e=2,dep=1,type=3,tim=553933131437
+=====================
+PARSING IN CURSOR #1970232675152 len=57 dep=1 uid=106 oct=6 lid=106 tim=553933131955 hv=836447323 ad='7ffd10f09638' sqlid='d3pybwwsxqb2v'
+UPDATE ALERT SET STATUS='IN_PROGRESS' WHERE ALERT_ID=:B1 
+END OF STMT
+PARSE #1970232675152:c=295,e=295,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=553933131955
+PARSE #1970232676608:c=30,e=29,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933136305
+EXEC #1970232676608:c=29,e=29,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933136423
+FETCH #1970232676608:c=19,e=19,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933136476
+CLOSE #1970232676608:c=13,e=14,dep=2,type=3,tim=553933136519
+PARSE #1970232676608:c=9,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933136587
+EXEC #1970232676608:c=22,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933136649
+FETCH #1970232676608:c=7,e=7,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933136684
+CLOSE #1970232676608:c=5,e=6,dep=2,type=3,tim=553933136715
+PARSE #1970232676608:c=15,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933137230
+EXEC #1970232676608:c=139,e=139,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933137554
+FETCH #1970232676608:c=896,e=895,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933138713
+CLOSE #1970232676608:c=693,e=693,dep=2,type=3,tim=553933139548
+PARSE #1970232676608:c=22,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933139682
+EXEC #1970232676608:c=34,e=33,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933139978
+FETCH #1970232676608:c=25,e=25,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933140062
+CLOSE #1970232676608:c=24,e=22,dep=2,type=3,tim=553933140121
+PARSE #1970232676608:c=18,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933140329
+EXEC #1970232676608:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=553933140393
+FETCH #1970232676608:c=11,e=10,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=553933140435
+CLOSE #1970232676608:c=8,e=8,dep=2,type=3,tim=553933140490
+=====================
+PARSING IN CURSOR #1970232859776 len=53 dep=2 uid=106 oct=3 lid=106 tim=553933147140 hv=735124019 ad='7ffcee964ea8' sqlid='8xzfjynpx26jm'
+SELECT COUNT(*) FROM HOLIDAYS WHERE HOLIDAY_DATE=:B1 
+END OF STMT
+PARSE #1970232859776:c=616,e=617,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=553933147139
+EXEC #1970232859776:c=5586,e=5585,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=331792013,tim=553933152909
+FETCH #1970232859776:c=542,e=543,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=331792013,tim=553933153667
+STAT #1970232859776 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=538 us)'
+STAT #1970232859776 id=2 cnt=0 pid=1 pos=1 obj=72984 op='INDEX UNIQUE SCAN UQ_HOLIDAYS_DATE (cr=1 pr=0 pw=0 str=1 time=521 us cost=1 size=9 card=1)'
+CLOSE #1970232859776:c=2,e=1,dep=2,type=3,tim=553933153942
+=====================
+PARSING IN CURSOR #1970232850704 len=96 dep=2 uid=106 oct=2 lid=106 tim=553933156582 hv=2332267806 ad='7ffd0eee69d8' sqlid='fh2c5365h758y'
+INSERT INTO SECURITY_ACTION_LOG(TABLE_NAME,OPERATION,RESULT,MESSAGE) VALUES(:B4 ,:B3 ,:B2 ,:B1 )
+END OF STMT
+PARSE #1970232850704:c=2,e=444,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=553933156582
+=====================
+PARSING IN CURSOR #1970232846376 len=40 dep=3 uid=0 oct=3 lid=0 tim=553933162198 hv=2821867121 ad='7ffcf6c40638' sqlid='47r1y8yn34jmj'
+select default$ from col$ where rowid=:1
+END OF STMT
+PARSE #1970232846376:c=4077,e=4077,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=553933162198
+EXEC #1970232846376:c=3559,e=3558,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=2191121161,tim=553933165905
+FETCH #1970232846376:c=0,e=1429,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=2191121161,tim=553933167388
+STAT #1970232846376 id=1 cnt=1 pid=0 pos=1 obj=21 op='TABLE ACCESS BY USER ROWID COL$ (cr=1 pr=0 pw=0 str=1 time=1423 us cost=1 size=15 card=1)'
+CLOSE #1970232846376:c=0,e=69,dep=3,type=3,tim=553933167510
+PARSE #1970232676608:c=0,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=553933167702
+EXEC #1970232676608:c=0,e=27,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=553933167793
+FETCH #1970232676608:c=0,e=847,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=553933168661
+CLOSE #1970232676608:c=0,e=11,dep=3,type=3,tim=553933168710
+PARSE #1970232676608:c=0,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=553933168762
+EXEC #1970232676608:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=553933168807
+FETCH #1970232676608:c=0,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=553933168831
+CLOSE #1970232676608:c=0,e=3,dep=3,type=3,tim=553933168850
+EXEC #1970232850704:c=9266,e=17844,p=0,cr=7,cu=7,mis=1,r=1,dep=2,og=1,plh=2229344102,tim=553933174536
+=====================
+PARSING IN CURSOR #1970232823856 len=51 dep=3 uid=0 oct=3 lid=0 tim=553933177312 hv=1607941843 ad='7ffce2250740' sqlid='7sg1vrjgxfgqm'
+select count(1) from sys.idnseq$ where seqobj# = :1
+END OF STMT
+PARSE #1970232823856:c=0,e=2640,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=553933177311
+EXEC #1970232823856:c=0,e=2812,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=1508361594,tim=553933180353
+FETCH #1970232823856:c=0,e=116,p=0,cr=1,cu=0,mis=0,r=1,dep=3,og=4,plh=1508361594,tim=553933180546
+STAT #1970232823856 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=123 us)'
+STAT #1970232823856 id=2 cnt=1 pid=1 pos=1 obj=108 op='INDEX RANGE SCAN I_IDNSEQ2 (cr=1 pr=0 pw=0 str=1 time=110 us cost=1 size=5 card=1)'
+EXEC #1970232823856:c=0,e=42,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1508361594,tim=553933180833
+FETCH #1970232823856:c=0,e=8,p=0,cr=1,cu=0,mis=0,r=1,dep=3,og=4,plh=1508361594,tim=553933180872
+STAT #1970232850704 id=1 cnt=0 pid=0 pos=1 obj=0 op='LOAD TABLE CONVENTIONAL  SECURITY_ACTION_LOG (cr=1 pr=0 pw=0 str=1 time=3556 us)'
+STAT #1970232850704 id=2 cnt=1 pid=1 pos=1 obj=72986 op='SEQUENCE  ISEQ$$_72985 (cr=0 pr=0 pw=0 str=1 time=31 us)'
+CLOSE #1970232850704:c=0,e=3,dep=2,type=3,tim=553933181090
+=====================
+PARSING IN CURSOR #1970232829192 len=6 dep=2 uid=106 oct=44 lid=106 tim=553933181206 hv=255718823 ad='0' sqlid='8ggw94h7mvxd7'
+COMMIT
+END OF STMT
+PARSE #1970232829192:c=0,e=37,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=553933181205
+XCTEND rlbk=0, rd_only=0, tim=553933182091
+EXEC #1970232829192:c=0,e=523,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=553933182588
+CLOSE #1970232829192:c=0,e=2,dep=2,type=3,tim=553933182687
+EXEC #1970232675152:c=39204,e=51735,p=0,cr=21,cu=9,mis=1,r=0,dep=1,og=1,plh=2111530890,tim=553933183896
+ERROR #1970232675152:err=20011 tim=553933184020
+STAT #1970232675152 id=1 cnt=0 pid=0 pos=1 obj=0 op='UPDATE  ALERT (cr=0 pr=0 pw=0 str=1 time=4 us)'
+STAT #1970232675152 id=2 cnt=1 pid=1 pos=1 obj=72911 op='INDEX UNIQUE SCAN PK_ALERT (cr=1 pr=0 pw=0 str=1 time=69 us cost=0 size=48 card=1)'
+CLOSE #1970232675152:c=0,e=18,dep=1,type=0,tim=553933186072
+EXEC #1970232338952:c=71538,e=105537,p=0,cr=197,cu=370,mis=0,r=1,dep=0,og=1,plh=0,tim=553933186321
+PARSE #1970232358424:c=0,e=34,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=553933186792
+EXEC #1970232358424:c=0,e=209,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=553933187068
+CLOSE #1970232338952:c=0,e=25,dep=0,type=0,tim=553933191980
+CLOSE #1970232358424:c=0,e=14,dep=0,type=3,tim=553933192514
+=====================
+PARSING IN CURSOR #1970232675312 len=35 dep=0 uid=106 oct=42 lid=106 tim=553933192592 hv=4067503723 ad='0' sqlid='0pgs023t72bmb'
+ALTER SESSION SET SQL_TRACE = FALSE
+END OF STMT
+PARSE #1970232675312:c=0,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=553933192592
+EXEC #1970232675312:c=0,e=133,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=553933192819

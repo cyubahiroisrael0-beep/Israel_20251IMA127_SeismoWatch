@@ -1,0 +1,10 @@
+.venv/
+.venv-win/
+.vscode/
+__pycache__/
+*.py[cod]
+~$*
+screenshots/pdb_creation.png
+data/Screenshot 2026-11-13 020809.png
+docs/presentation/SeismoWatch_Kivu_Phase0_Presentation.pptx
+docs/pipeline/data_pipeline.png
